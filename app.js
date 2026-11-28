@@ -44,7 +44,7 @@
         getQty = (i, k = lKey(i)) => qtyM[k] || 1,
         effShp = () => cmb ? 0 : (parseFloat($('shp').value) || 0),
         cbMult = () => cbOn ? (1 - cbPct / 100) : 1,
-        fUsd = (v, tr) => { let x = Math.max(0, v),
+        fUsd = (v, tr = true) => { let x = Math.max(0, v),
                 d = (tr && x >= 100) ? 0 : 2; return '$' + x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) },
         cMelt = (oz, p, m = curM) => fUsd(oz * p * spot[m], 0),
         cBid = (oz, p, m = curM, s = effShp()) => fUsd(((oz * p * (m === curM ? (parseFloat($('tgt').value) || 0) : tgt[m])) - s) * cbMult(), 0),
