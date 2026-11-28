@@ -296,7 +296,7 @@
             opnBsk() } bDx = 0;
         bEl = null }
     /*==MODALS==*/
-    function shwM(ttl, bdg, html) { window.getSelection() ? .removeAllRanges();
+    function shwM(ttl, bdg, html) { window.getSelection()?.removeAllRanges();
         $('mtt').innerHTML = ttl;
         $('mbdg').innerText = bdg;
         $('mlst').innerHTML = html;
@@ -323,7 +323,7 @@
         setTimeout(() => { let el = $('aprc'); if (el) { el.focus();
                 updCalc(oz, sp, mb, shp, cb) } }, 40) }
 
-    function updCalc(oz, sp, mb, shp, cb) { let raw = parseFloat($('aprc') ? .value); if (isNaN(raw) || raw <= 0) { $('cres').innerHTML = '<div class="crow"><span>Enter a listing price above to evaluate net $/ozt.</span></div>'; return } let net = (raw + shp) * cb,
+    function updCalc(oz, sp, mb, shp, cb) { let raw = parseFloat($('aprc') ?.value); if (isNaN(raw) || raw <= 0) { $('cres').innerHTML = '<div class="crow"><span>Enter a listing price above to evaluate net $/ozt.</span></div>'; return } let net = (raw + shp) * cb,
             po = net / oz,
             df = po - sp,
             pct = (df / sp) * 100,
@@ -435,8 +435,7 @@
             $('tgt').value = tgt[curM].toFixed(2);
             syncChrome();
             render();
-            syncSpot() } 
-});
+            syncSpot() } });
 
 /* BullionBidder UI & Logic Engine v45 (loads bb-database-v1.js) */
 (() => {
@@ -544,7 +543,7 @@
         window.updCalc = function(oz, sp, mb, shp, cb) {
             const el = document.getElementById('cres');
             if (!el) return;
-            const raw = parseFloat(document.getElementById('aprc') ? .value);
+            const raw = parseFloat(document.getElementById('aprc') ?.value);
             if (isNaN(raw) || raw <= 0) {
                 el.innerHTML = '<div class="crow"><span>Enter a listing price above to evaluate net $/ozt.</span></div>';
                 return;
