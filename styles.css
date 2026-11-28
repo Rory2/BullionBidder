@@ -206,6 +206,30 @@ body {
     box-shadow: 0 0 6px #34d399
 }
 
+/* Engraved Hallmark Mode Tag Between .ttl Wordmark & .tul Underline */
+.tw::after {
+    content: "AUCTION";
+    order: 2;
+    margin-top: 1.5px;
+    font-size: 6px;
+    font-weight: 800;
+    letter-spacing: 2.6px;
+    line-height: 1;
+    color: rgba(148, 163, 184, 0.72);
+    transition: color .25s ease, text-shadow .25s ease
+}
+
+.tw .tul {
+    order: 3;
+    margin-top: 2px
+}
+
+.tw.on::after {
+    content: "STACKER";
+    color: rgba(252, 211, 77, 0.92);
+    text-shadow: 0 0 8px rgba(251, 191, 36, 0.35)
+}
+
 /*==CTRL==*/
 .sbar {
     display: flex;
@@ -1563,38 +1587,3 @@ body:not(.logo-on) #lst {
     border: 1px solid var(--bs);
     background: #0b111c
 }
-
-/* === Engraved Hallmark Mode Tag Between Wordmark & Underline === */
-header h1 {
-  position: relative;
-  display: inline-block;
-  padding-bottom: 5px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.28);
-  transition: border-color 0.25s ease;
-}
-
-header h1::after {
-  content: "AUCTION";
-  position: absolute;
-  right: 0;
-  bottom: -4px;
-  padding: 0 4px;
-  background: #04070d;
-  font-size: 6.5px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  line-height: 1;
-  color: rgba(148, 163, 184, 0.72);
-  transition: color 0.25s ease;
-}
-
-body.logo-on header h1 {
-  border-bottom-color: rgba(251, 191, 36, 0.45);
-}
-
-body.logo-on header h1::after {
-  content: "STACKER";
-  color: rgba(251, 191, 36, 0.9);
-}
-
-
