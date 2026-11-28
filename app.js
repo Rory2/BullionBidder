@@ -696,44 +696,41 @@
     else setTimeout(patchApp, 0);
 })();
 
-/* === Mode Separation: Normal Mode (Logo OFF) vs. Tally Mode (Logo ON) === */
+/* === Mode Separation: Auction Mode (.tw) vs. Stacker Mode (.tw.on) === */
 (() => {
-  const logo = document.querySelector('header h1');
-  let manualToggle = false;
+  const tw = document.querySelector('.tw');
+  const isStacker = () => Boolean((tw && tw.classList.contains('on')) || document.body.classList.contains('logo-on'));
 
-  const syncLogoMode = () => {
-    const hasAltClass =
-      (logo && logo.classList.length > 0) ||
-      document.body.classList.contains('alt') ||
-      document.body.classList.contains('cmode') ||
-      document.documentElement.classList.contains('alt');
-    document.body.classList.toggle('logo-on', hasAltClass || manualToggle);
+  const syncMode = () => {
+    if (!tw) return;
+    document.body.classList.toggle('logo-on', tw.classList.contains('on'));
   };
 
-  if (logo) {
-    logo.addEventListener('click', () => {
-      manualToggle = !manualToggle;
-      setTimeout(syncLogoMode, 0);
-    }, true);
-
-    /* Reset manualToggle on long-press reset */
-    let rTimer = null;
-    logo.addEventListener('pointerdown', () => {
-      rTimer = setTimeout(() => { manualToggle = false; syncLogoMode(); }, 550);
-    });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach((e) =>
-      logo.addEventListener(e, () => { if (rTimer) clearTimeout(rTimer); })
-    );
+  if (tw) {
+    new MutationObserver(syncMode).observe(tw, { attributes: true, attributeFilter: ['class'] });
+    tw.addEventListener('click', () => setTimeout(syncMode, 0), true);
   }
 
-  /* Block Spot 12M Chart hold in Normal Mode (Logo OFF) */
+  /* Block Spot 12M Chart hold in Auction Mode */
   ['pointerdown', 'touchstart', 'mousedown'].forEach((evt) => {
     document.addEventListener(evt, (e) => {
-      if (!document.body.classList.contains('logo-on') && e.target.closest('.sp')) {
+      if (!isStacker() && e.target.closest('.sp')) {
         e.stopImmediatePropagation();
       }
     }, true);
   });
+
+  /* Block main-table row swipe-to-basket in Auction Mode */
+  const tbl = document.getElementById('lst');
+  if (tbl) {
+    ['touchmove', 'pointermove'].forEach((evt) => {
+      tbl.addEventListener(evt, (e) => {
+        if (!isStacker()) {
+          e.stopImmediatePropagation();
+        }
+      }, true);
+    });
+  }
 
   /* Ensure Left Flag Rail only toggles multiplier drawer (no long-press) */
   ['pointerdown', 'touchstart', 'mousedown'].forEach((evt) => {
@@ -744,12 +741,12 @@
     }, true);
   });
 
-  /* Long-press Chrome Basket bar in Tally Mode to empty basket */
+  /* Long-press Chrome Basket bar in Stacker Mode to empty basket */
   const bbar = document.getElementById('bbar');
   if (bbar) {
     let bTimer = null;
     const startHold = () => {
-      if (!document.body.classList.contains('logo-on')) return;
+      if (!isStacker()) return;
       bTimer = setTimeout(() => {
         if (typeof bsk !== 'undefined' && Array.isArray(bsk)) bsk.length = 0;
         if (typeof updBsk === 'function') updBsk();
@@ -762,6 +759,6 @@
     bbar.addEventListener('pointercancel', clearHold);
   }
 
-  syncLogoMode();
+  syncMode();
 })();
 
