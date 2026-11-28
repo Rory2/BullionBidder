@@ -1,0 +1,9 @@
+{
+  "name": "BullionBidder",
+  "short_name": "BullionBidder",
+  "start_url": "/BullionBidder/",
+  "scope": "/BullionBidder/",
+  "display": "standalone",
+  "background_color": "#04070d",
+  "theme_color": "#04070d"
+}
