@@ -1363,6 +1363,14 @@ body.gm {
     text-shadow: 0 0 8px rgba(239, 68, 68, .28)
 }
 
+/* Mode Separation: Hide Chrome Basket Bar in Normal Mode (Logo OFF) */
+body:not(.logo-on) #bbar {
+  display: none !important;
+}
+body:not(.logo-on) #lst {
+  padding-bottom: 14px;
+}
+
 /* Metal-agnostic Obsidian/Platinum Basket Chrome */
 #bbar,
 #lpm.bsk-m {
