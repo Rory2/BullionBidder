@@ -709,7 +709,7 @@
     if (!tw) return;
     const on = tw.classList.contains('on');
     document.body.classList.toggle('logo-on', on);
-    if (typeof spl !== 'undefined') spl = on ? 1 : 0;
+    if (typeof window.setSpl === 'function') window.setSpl(on);
     if (typeof svSt === 'function') svSt();
   };
 
@@ -780,7 +780,7 @@
     const startHold = () => {
       if (!isStacker()) return;
       bTimer = setTimeout(() => {
-        if (typeof clrBsk === 'function') clrBsk();
+        if (typeof window.clrBsk === 'function') window.clrBsk();
       }, 550);
     };
     const clearHold = () => { if (bTimer) { clearTimeout(bTimer); bTimer = null; } };
