@@ -484,7 +484,8 @@
             const src = `https://s.tradingview.com/embed-widget/mini-symbol-overview/?locale=en#${cfg}`;
             window.shwM(lbl, 'TradingView 12M', `<div class="tv-wrap"><iframe src="${src}" style="width:100%;height:100%;border:0" allowtransparency="true" scrolling="no"></iframe></div><a href="${url}" target="_blank" rel="noopener noreferrer" onclick="clsM()"><div>Open Full Interactive Chart</div><span>TradingView →</span></a>`);
         }
-
+        window.opnChart = opnChart;
+     
         const agPill = document.querySelector('.sp.ag');
         const auPill = document.querySelector('.sp.au');
         if (typeof bindHold === 'function') {
