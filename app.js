@@ -702,22 +702,12 @@
 
 /* === Mode Separation: Auction Mode (.tw) vs. Stacker Mode (.tw.on) === */
 (() => {
-  const tw = document.getElementById('tw');
+  const tw = document.querySelector('.tw');
   const isStacker = () => Boolean((tw && tw.classList.contains('on')) || document.body.classList.contains('logo-on'));
 
   const syncMode = () => {
     if (!tw) return;
-    const on = tw.classList.contains('on');
-    document.body.classList.toggle('logo-on', on);
-    if (typeof window.setSpl === 'function') window.setSpl(on);
-    try {
-      const raw = localStorage.getItem('bb_v43_state');
-      if (raw) {
-        const d = JSON.parse(raw);
-        d.spl = on ? 1 : 0;
-        localStorage.setItem('bb_v43_state', JSON.stringify(d));
-      }
-    } catch (e) {}
+    document.body.classList.toggle('logo-on', tw.classList.contains('on'));
   };
 
   if (tw) {
@@ -725,72 +715,23 @@
     tw.addEventListener('click', () => setTimeout(syncMode, 0), true);
   }
 
-  /* Standalone 12M Chart Opener (No external function dependency) */
-  const open12MChart = (metal) => {
-    const isAu = metal === 'gold';
-    const sym = isAu ? 'TVC:GOLD' : 'TVC:SILVER';
-    const lbl = isAu ? 'Gold (XAU) · 12-Month Chart' : 'Silver (XAG) · 12-Month Chart';
-    const url = `https://tradingview.com{encodeURIComponent(sym)}`;
-    const cfg = encodeURIComponent(JSON.stringify({
-      symbol: sym, width: '100%', height: '100%', locale: 'en',
-      dateRange: '12M', colorTheme: 'dark', isTransparent: true,
-      autosize: true, largeChartUrl: url
-    }));
-    const src = `https://tradingview.com{cfg}`;
-    if (typeof window.shwM === 'function') {
-      window.shwM(lbl, 'TradingView 12M', `<div class="tv-wrap"><iframe src="${src}" style="width:100%;height:100%;border:0" allowtransparency="true" scrolling="no"></iframe></div><a href="${url}" target="_blank" rel="noopener noreferrer" onclick="clsM()"><div>Open Full Interactive Chart</div><span>TradingView →</span></a>`);
-    }
-  };
-
-  /* Capture-phase Spot 12M Chart Hold (Overrides any older bindHold listeners) */
-  const bindSpotChart = (selector, metal) => {
-    const el = document.querySelector(selector);
-    if (!el) return;
-    el.style.touchAction = 'manipulation';
-    el.style.userSelect = 'none';
-    el.style.webkitUserSelect = 'none';
-    el.addEventListener('contextmenu', (e) => e.preventDefault());
-
-    let t = null, sx = 0, sy = 0;
-    const clr = () => { if (t) { clearTimeout(t); t = null; } el.classList.remove('hld'); };
-    const start = (e, x, y) => {
-      if (!isStacker()) { e.stopImmediatePropagation(); return; }
-      e.stopImmediatePropagation();
-      clr();
-      sx = x; sy = y;
-      el.classList.add('hld');
-      t = setTimeout(() => {
-        clr();
-        if (navigator.vibrate) try { navigator.vibrate(16); } catch (err) {}
-        open12MChart(metal);
-      }, 450);
-    };
-
-    el.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) start(e, e.touches[0].clientX, e.touches[0].clientY);
-    }, { capture: true, passive: true });
-    el.addEventListener('touchmove', (e) => {
-      if (t && e.touches.length === 1 && (Math.abs(e.touches[0].clientX - sx) > 12 || Math.abs(e.touches[0].clientY - sy) > 12)) clr();
-    }, { capture: true, passive: true });
-    el.addEventListener('touchend', clr, true);
-    el.addEventListener('touchcancel', clr, true);
-
-    el.addEventListener('pointerdown', (e) => {
-      if (!isStacker()) { e.stopImmediatePropagation(); return; }
-      if (e.pointerType === 'mouse' && e.button === 0) start(e, e.clientX, e.clientY);
+  /* Block Spot 12M Chart hold in Auction Mode */
+  ['pointerdown', 'touchstart', 'mousedown'].forEach((evt) => {
+    document.addEventListener(evt, (e) => {
+      if (!isStacker() && e.target.closest('.sp')) {
+        e.stopImmediatePropagation();
+      }
     }, true);
-    el.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') clr(); }, true);
-    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') clr(); }, true);
-  };
-  bindSpotChart('.sp.ag', 'silver');
-  bindSpotChart('.sp.au', 'gold');
+  });
 
   /* Block main-table row swipe-to-basket in Auction Mode */
   const tbl = document.getElementById('lst');
   if (tbl) {
     ['touchmove', 'pointermove'].forEach((evt) => {
       tbl.addEventListener(evt, (e) => {
-        if (!isStacker()) e.stopImmediatePropagation();
+        if (!isStacker()) {
+          e.stopImmediatePropagation();
+        }
       }, true);
     });
   }
@@ -798,49 +739,28 @@
   /* Ensure Left Flag Rail only toggles multiplier drawer (no long-press) */
   ['pointerdown', 'touchstart', 'mousedown'].forEach((evt) => {
     document.addEventListener(evt, (e) => {
-      if (e.target.closest('td.rail')) e.stopImmediatePropagation();
+      if (e.target.closest('td.rail')) {
+        e.stopImmediatePropagation();
+      }
     }, true);
   });
 
   /* Long-press Chrome Basket bar in Stacker Mode to empty basket */
   const bbar = document.getElementById('bbar');
   if (bbar) {
-    let bTimer = null, bCleared = false;
-    bbar.style.userSelect = 'none';
-    bbar.style.webkitUserSelect = 'none';
-    bbar.addEventListener('contextmenu', (e) => e.preventDefault());
-    bbar.addEventListener('click', (e) => {
-      if (bCleared) {
-        bCleared = false;
-        e.stopImmediatePropagation();
-      }
-    }, true);
-
-    const startHold = (e) => {
+    let bTimer = null;
+    const startHold = () => {
       if (!isStacker()) return;
-      e.stopImmediatePropagation();
-      bCleared = false;
       bTimer = setTimeout(() => {
-        bCleared = true;
-        if (navigator.vibrate) try { navigator.vibrate([18, 45, 18]); } catch (err) {}
-        if (typeof window.clrBsk === 'function') {
-          window.clrBsk();
-        } else {
-          try {
-            const raw = localStorage.getItem('bb_v43_state');
-            if (raw) { const d = JSON.parse(raw); d.bsk = {}; localStorage.setItem('bb_v43_state', JSON.stringify(d)); }
-          } catch (err) {}
-          bbar.classList.remove('on');
-        }
+        if (typeof bsk !== 'undefined' && Array.isArray(bsk)) bsk.length = 0;
+        if (typeof updBsk === 'function') updBsk();
       }, 550);
     };
     const clearHold = () => { if (bTimer) { clearTimeout(bTimer); bTimer = null; } };
-    bbar.addEventListener('touchstart', startHold, { capture: true, passive: true });
-    bbar.addEventListener('touchend', clearHold, true);
-    bbar.addEventListener('touchcancel', clearHold, true);
-    bbar.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') startHold(e); }, true);
-    bbar.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') clearHold(); }, true);
-    bbar.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') clearHold(); }, true);
+    bbar.addEventListener('pointerdown', startHold);
+    bbar.addEventListener('pointerup', clearHold);
+    bbar.addEventListener('pointerleave', clearHold);
+    bbar.addEventListener('pointercancel', clearHold);
   }
 
   syncMode();
