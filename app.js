@@ -727,27 +727,43 @@
     }, true);
   });
 
-  /* Direct Spot 12M Chart Hold (Works immediately in Stacker Mode without refresh) */
+  /* Direct Spot 12M Chart Hold (Touch-hardened for mobile browsers) */
   const bindSpotChart = (selector, metal) => {
     const el = document.querySelector(selector);
     if (!el) return;
+    el.style.touchAction = 'manipulation';
+    el.style.userSelect = 'none';
+    el.style.webkitUserSelect = 'none';
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+
     let t = null, sx = 0, sy = 0;
     const clr = () => { if (t) { clearTimeout(t); t = null; } el.classList.remove('hld'); };
-    el.addEventListener('pointerdown', (e) => {
-      if (!isStacker() || (e.button && e.button !== 0)) return;
-      sx = e.clientX; sy = e.clientY;
+    const start = (x, y) => {
+      if (!isStacker()) return;
+      clr();
+      sx = x; sy = y;
       el.classList.add('hld');
       t = setTimeout(() => {
         clr();
-        if (navigator.vibrate) try { navigator.vibrate(16); } catch (x) {}
+        if (navigator.vibrate) try { navigator.vibrate(16); } catch (err) {}
         if (typeof window.opnChart === 'function') window.opnChart(metal);
-      }, 460);
+      }, 450);
+    };
+
+    el.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    el.addEventListener('touchmove', (e) => {
+      if (t && e.touches.length === 1 && (Math.abs(e.touches[0].clientX - sx) > 12 || Math.abs(e.touches[0].clientY - sy) > 12)) clr();
+    }, { passive: true });
+    el.addEventListener('touchend', clr);
+    el.addEventListener('touchcancel', clr);
+
+    el.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button === 0) start(e.clientX, e.clientY);
     });
-    el.addEventListener('pointermove', (e) => {
-      if (t && (Math.abs(e.clientX - sx) > 9 || Math.abs(e.clientY - sy) > 9)) clr();
-    });
-    el.addEventListener('pointerup', clr);
-    el.addEventListener('pointercancel', clr);
+    el.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') clr(); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') clr(); });
   };
   bindSpotChart('.sp.ag', 'silver');
   bindSpotChart('.sp.au', 'gold');
@@ -776,20 +792,34 @@
   /* Long-press Chrome Basket bar in Stacker Mode to empty basket */
   const bbar = document.getElementById('bbar');
   if (bbar) {
-    let bTimer = null;
+    let bTimer = null, bCleared = false;
+    bbar.style.userSelect = 'none';
+    bbar.style.webkitUserSelect = 'none';
+    bbar.addEventListener('contextmenu', (e) => e.preventDefault());
+    bbar.addEventListener('click', (e) => {
+      if (bCleared) {
+        bCleared = false;
+        e.stopImmediatePropagation();
+      }
+    }, true);
+
     const startHold = () => {
       if (!isStacker()) return;
+      bCleared = false;
       bTimer = setTimeout(() => {
+        bCleared = true;
+        if (navigator.vibrate) try { navigator.vibrate([18, 45, 18]); } catch (err) {}
         if (typeof window.clrBsk === 'function') window.clrBsk();
       }, 550);
     };
     const clearHold = () => { if (bTimer) { clearTimeout(bTimer); bTimer = null; } };
-    bbar.addEventListener('pointerdown', startHold);
-    bbar.addEventListener('pointerup', clearHold);
-    bbar.addEventListener('pointerleave', clearHold);
-    bbar.addEventListener('pointercancel', clearHold);
+    bbar.addEventListener('touchstart', startHold, { passive: true });
+    bbar.addEventListener('touchend', clearHold);
+    bbar.addEventListener('touchcancel', clearHold);
+    bbar.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') startHold(); });
+    bbar.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') clearHold(); });
+    bbar.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') clearHold(); });
   }
 
   syncMode();
 })();
-
