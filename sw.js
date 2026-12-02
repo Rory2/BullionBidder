@@ -1,5 +1,5 @@
 javascript
-const CACHE_NAME = 'bb-v51';
+const CACHE_NAME = 'bb-v52';
 const ASSETS = [
   './',
   './index.html',
