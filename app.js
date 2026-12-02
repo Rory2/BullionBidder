@@ -209,6 +209,9 @@
         syncChrome();
         render();
         svSt() }
+        window.clrBsk = clrBsk;
+        window.setSpl = (v) => { spl = v ? 1 : 0; };
+   
 
     function updBsk() { let ks = Object.keys(bsk),
             cnt = 0,
