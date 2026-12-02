@@ -188,6 +188,7 @@
         render();
         svSt() }
     /*==BASKET==*/
+/*==BASKET==*/
     function addBsk(k) { let q = qtyM[k] || 1; if (bsk[k]) { qtyM[k] = q + 1; if (k === lKey(selI)) $('qty').value = qtyM[k] } else bsk[k] = 1;
         syncChrome();
         render();
@@ -209,9 +210,8 @@
         syncChrome();
         render();
         svSt() }
-        window.clrBsk = clrBsk;
-        window.setSpl = (v) => { spl = v ? 1 : 0; };
-   
+    window.clrBsk = clrBsk;
+    window.setSpl = (v) => { spl = v ? 1 : 0; svSt(); };
 
     function updBsk() { let ks = Object.keys(bsk),
             cnt = 0,
@@ -226,6 +226,7 @@
         bar.classList.add('on');
         $('bblt').innerText = `Basket (${ks.length} lot${ks.length>1?'s':''} · ${cnt} pc)`;
         $('bbrt').innerText = `${toz.toFixed(4)} ozt · ${fUsd(netBid,0)}` }
+
     /*==GESTURES (HOLD & SWIPE)==*/
     let lpX = 0,
         lpY = 0,
