@@ -818,6 +818,9 @@
 
     const startHold = (e) => {
       if (!isStacker()) return;
+      const start = (e, x, y) => {
+      alert('Touch hit! stacker=' + isStacker() + ' shwM=' + typeof window.shwM);
+      if (!isStacker()) { e.stopImmediatePropagation(); return; }
       e.stopImmediatePropagation();
       bCleared = false;
       bTimer = setTimeout(() => {
