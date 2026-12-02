@@ -737,7 +737,7 @@
       t = setTimeout(() => {
         clr();
         if (navigator.vibrate) try { navigator.vibrate(16); } catch (x) {}
-        if (typeof opnChart === 'function') opnChart(metal);
+        if (typeof window.opnChart === 'function') window.opnChart(metal);
       }, 460);
     });
     el.addEventListener('pointermove', (e) => {
