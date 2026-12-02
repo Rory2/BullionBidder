@@ -496,7 +496,7 @@
             if (agPill) bindHold(agPill, () => opnChart('silver'), 460);
             if (auPill) bindHold(auPill, () => opnChart('gold'), 460);
         }
-
+        window.opnChart = opnChart;
         /* Patched render with standardized .00 decimals & $1.00 face-value hook */
         window.render = function() {
             const tv = parseFloat(document.getElementById('tgt').value) || 0;
