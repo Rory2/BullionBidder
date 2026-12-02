@@ -698,12 +698,15 @@
 
 /* === Mode Separation: Auction Mode (.tw) vs. Stacker Mode (.tw.on) === */
 (() => {
-  const tw = document.querySelector('.tw');
+  const tw = document.getElementById('tw');
   const isStacker = () => Boolean((tw && tw.classList.contains('on')) || document.body.classList.contains('logo-on'));
 
   const syncMode = () => {
     if (!tw) return;
-    document.body.classList.toggle('logo-on', tw.classList.contains('on'));
+    const on = tw.classList.contains('on');
+    document.body.classList.toggle('logo-on', on);
+    if (typeof spl !== 'undefined') spl = on ? 1 : 0;
+    if (typeof svSt === 'function') svSt();
   };
 
   if (tw) {
@@ -719,6 +722,31 @@
       }
     }, true);
   });
+
+  /* Direct Spot 12M Chart Hold (Works immediately in Stacker Mode without refresh) */
+  const bindSpotChart = (selector, metal) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    let t = null, sx = 0, sy = 0;
+    const clr = () => { if (t) { clearTimeout(t); t = null; } el.classList.remove('hld'); };
+    el.addEventListener('pointerdown', (e) => {
+      if (!isStacker() || (e.button && e.button !== 0)) return;
+      sx = e.clientX; sy = e.clientY;
+      el.classList.add('hld');
+      t = setTimeout(() => {
+        clr();
+        if (navigator.vibrate) try { navigator.vibrate(16); } catch (x) {}
+        if (typeof opnChart === 'function') opnChart(metal);
+      }, 460);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (t && (Math.abs(e.clientX - sx) > 9 || Math.abs(e.clientY - sy) > 9)) clr();
+    });
+    el.addEventListener('pointerup', clr);
+    el.addEventListener('pointercancel', clr);
+  };
+  bindSpotChart('.sp.ag', 'silver');
+  bindSpotChart('.sp.au', 'gold');
 
   /* Block main-table row swipe-to-basket in Auction Mode */
   const tbl = document.getElementById('lst');
@@ -748,8 +776,7 @@
     const startHold = () => {
       if (!isStacker()) return;
       bTimer = setTimeout(() => {
-        if (typeof bsk !== 'undefined' && Array.isArray(bsk)) bsk.length = 0;
-        if (typeof updBsk === 'function') updBsk();
+        if (typeof clrBsk === 'function') clrBsk();
       }, 550);
     };
     const clearHold = () => { if (bTimer) { clearTimeout(bTimer); bTimer = null; } };
