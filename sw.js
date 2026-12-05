@@ -7,6 +7,8 @@ const ASSETS = [
   './app.js',
   './bb-database.js',
   './manifest.json',
+  './LICENSE.md',
+  './README.md',
   './icon-192.png',
   './icon-512.png'
 ];
