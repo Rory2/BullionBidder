@@ -1,4 +1,4 @@
-/* BullionBidder Database v1.0 (bb-database-v1.js) */
+/* TroyMelt Database v1.0 (bb-database-v1.js) */
 window.BB = (() => {
   /*== CHAPTER 1: CORE CONSTANTS, FLAGS, LINKS & LOT PRESETS ==*/
   const G = 31.1035,
@@ -229,7 +229,7 @@ window.BB = (() => {
       ],
       gold: [
         rNote([
-          ['U.S. Bullion & 2026 SemiQ:', ['Contain their full stated troy ounce of pure gold.', 'Gold Eagles are {22k (.9167)}; Gold Buffalos and the 2026-W $250 Trump Proof are {24k (.9999)}.', '2026-P $1 Trump Coins are struck in {.999999 pure MAGA} containing 100% confidence, also 88.5% copper, 6% zinc, 3.5% manganese, and 2% nickel—with {0.0000 ozt} of precious metal, backed strictly by {$1.00 Face} value—and Israel.']],
+          ['U.S. Bullion & 2026 SemiQ:', ['Contain their full stated troy ounce of pure gold.', 'Gold Eagles are {22k (.9167)}; Gold Buffalos and the 2026-W $250 Trump Proof are {24k (.9999)}.', '2026-P $1 Trump Coins are struck in {.999999 pure MAGA} containing 100% confidence, also 88.5% copper, 6% zinc, 3.5% manganese, and 2% nickel—with {0.0000 ozt} of precious metal, backed strictly by {$1.00 Face} value.']],
           ['Pre-1933 & Modern Commem U.S. Gold:', ['Circulated Pre-1933 U.S. gold coins ($1.00 through $20.00) and Modern Commem $5/$10 coins are calculated at {90% (.900)} pure gold.']],
           ['World Sovereign Gold:', ['Krugerrands and British Sovereigns / Half Sovereigns are {22k (.9167)}.', 'Maples, Britannias (2013+), and Philharmonics are {24k (.9999)}.', 'Chinese Pandas (30g/15g/8g/3g/1g) are {.999}.', 'Mexican Pesos, LMU 10/20 Francs, Austrian Coronas, and Dutch Gulden are {90%}.', 'Austrian Ducats are {98.6% (.986)}.']]
         ]),
