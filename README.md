@@ -1,89 +1,80 @@
-# TroyMelt
+# TroyMelt (`AUCTION` | `STACK`)
 
-**TroyMelt** is a lightweight, mobile-first Progressive Web App (PWA) built for fast precious metals valuation, live auction bid discipline, and stack inventory tracking.
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-blue.svg)](https://polyformproject.org/licenses/noncommercial/1.0.0)
+[![PWA Ready](https://img.shields.io/badge/PWA-Installable-gold.svg)](https://rory2.github.io/TroyMelt/)
 
-Designed as a zero-bloat, thumb-driven Heads-Up Display (HUD), it runs entirely in vanilla JavaScript with offline service-worker support—eliminating login walls, subscription fees, and manual spreadsheet math during live auctions.
+**TroyMelt** is a lightweight, zero-latency, mobile-first Progressive Web App (PWA) built for precious metals buyers, auction hunters, and stackers. Tapping the top hallmark logo seamlessly flips the entire terminal between **Auction Mode** (`AUCTION`) and **Stacker Mode** (`STACK`).
 
 ---
 
-## What TroyMelt Does
+## What the Project Does
 
-Tapping the **TroyMelt** header hallmark toggles seamlessly between two specialized modes:
-
-### 1. Auction Mode (`AUCTION`)
-Built for fast-paced online auctions (eBay, Whatnot, HiBid, r/Pmsforsale):
-* **Reverse-Target Bid Math:** Enter your disciplined target price (`$/ozt`), toggle credit card cashback (`1%–5% CB`), and switch between **Per-Item** and **Combined** shipping (`⇄`) to see your exact maximum bid per item or roll.
-* **Spot Offset Sync (`Use Spot ±%`):** Lock target bids to live spot or apply instant percentage offsets (`-10%` to `+20%`).
-* **Roll & Tube Multipliers:** Tap the left rail on eligible U.S. coinage (dimes, quarters, halves, dollars) to instantly scale single coins into standard mint rolls or tubes.
-* **Live Lot Grading (`Auction Calc`):** Long-press any row to enter a live ask/bid price and immediately grade the deal against both Live Spot and your disciplined Max Bid.
-* **Multi-Lot Basket Accumulator:** Combine mixed silver and gold lots into a live basket to track cumulative troy ounces (`ozt`) and total max bid limits.
-
-### 2. Stacker Mode (`STACK`)
-Built for research, macro tracking, and portfolio tallying:
-* **On-Demand PCGS Guides:** Long-press any coin or series row to open its corresponding **PCGS** reference guide for mintage figures, survival estimates, and key dates.
-* **Unlocked Stack Basket Modal:** Open the basket as an interactive modal to inspect, jump to, duplicate, or remove items, view your `Ag`/`Au` ratio bar, and copy a formatted text summary.
-* **12-Month TradingView Charts:** Long-press either the Silver (`Ag`) or Gold (`Au`) live spot price display to launch a 12-month TradingView market chart.
+* **Dual-Mode Terminal (`AUCTION` ↔ `STACK`):**
+  * **Auction Mode:** Built for high-speed live bidding (eBay, Whatnot, HiBid, estate sales). Calculates reverse-target `Max` bids per lot after factoring in live spot prices (`Ag` / `Au`), Gold-to-Silver Ratio (`GSR`), target spot offset (`±%`), credit card cashback (`1%–5% CB`), and per-item vs. combined shipping.
+  * **Stacker Mode:** Built for inventory tallying, macro trend checks, and numismatic research. Unlocks the multi-lot Basket into an interactive editable modal, links coin rows directly to **PCGS** Coin & Series Guides, and opens **12-month TradingView spot charts** on long-press.
+* **Instant Lot Grading (`Auction Calc`):** Long-press any row in Auction Mode to enter a live ask/bid and immediately grade the deal from **Emerald** (`≤ -5.0%` bargain) to **Crimson** (`> +5.0%` over target).
+* **Roll & Tube Multiplier Drawer:** Tap any left-side national flag or globe rail to scale single coins into full mint rolls or tubes (e.g., 50-coin U.S. Dime rolls) with automatic face value and troy ounce (`ozt`) math.
 
 ---
 
 ## Why It Is Useful
 
-* **Zero Latency Under Pressure:** Built in ~42KB of vanilla JavaScript with no framework overhead—built to give you exact numbers when an auction timer has 10 seconds left.
-* **True All-In Cost Discipline:** Automatically accounts for shipping splits, cashback rebates, fractional weights, and constitutional (`90%` / `40%` / `35%`) silver purity.
-* **Installable & Offline-Ready:** Includes a complete `manifest.json` and Service Worker (`sw.js`) so you can pin **TroyMelt** directly to your iOS or Android home screen like a native app.
-* **100% Client-Side Privacy:** No accounts, tracking, or external databases—your settings and active basket stay locally on your device.
+* **Thumb-Driven Gesture HUD:** Color-coded **Press** (Cyan), **Long-Press** (Coral-Rose), and **Swipe** (Lavender) interactions pack full terminal power into a clean, single-screen mobile interface without menu clutter.
+* **Zero Bloat & Offline Capable:** Written in pure vanilla JavaScript (`~42KB`) with no external framework dependencies and full Service Worker (`sw.js`) caching for instant offline access on coin show floors.
+* **Reverse-Target Discipline:** Instead of calculating premiums *after* you see a price, TroyMelt starts from your disciplined `Target $ / Troy Ounce` and shows your hard maximum bid before the hammer falls.
 
 ---
 
 ## Getting Started
 
-### Use the Live Web App
-1. Open **[https://rory2.github.io/TroyMelt/](https://rory2.github.io/TroyMelt/)** in your mobile or desktop browser.
-2. *(Optional)* **Install to Home Screen:**
-   * **iOS (Safari):** Tap **Share** -> **Add to Home Screen**.
-   * **Android (Chrome):** Tap **Menu (`⋮`)** -> **Install app** or **Add to Home screen**.
+### Option 1: Install as a Mobile App (Recommended)
+1. Open **[https://rory2.github.io/TroyMelt/](https://rory2.github.io/TroyMelt/)** in Safari (iOS) or Chrome (Android).
+2. Tap the **Share** button (iOS) or **Menu (`⋮`)** (Android) and select **Add to Home Screen** / **Install App**.
+3. Launch **TroyMelt** directly from your home screen in full-screen standalone mode.
 
-### Run Locally
-Because **TroyMelt** is pure static HTML, CSS, and vanilla JS, no build step or package manager is required:
+### Option 2: Run Locally
+Because Progressive Web Apps require HTTP/HTTPS to register a Service Worker, serve the repository folder using any lightweight local server:
 
 ```bash
 git clone https://github.com/rory2/TroyMelt.git
 cd TroyMelt
-# Serve with any static HTTP server (required for Service Worker & PWA features)
 python3 -m http.server 8080
 ```
 Then visit `http://localhost:8080` in your browser.
 
 ---
 
-## Gesture Quick Reference
+## Quick Gesture Reference
 
-| Control / Target | Press (Tap) | Long-Press | Swipe |
+| Control / Element | Press (Tap) | Long-Press | Swipe |
 | :--- | :--- | :--- | :--- |
-| **TroyMelt Logo** | Toggle `AUCTION` ↔ `STACK` mode | Reset all fields & defaults | — |
-| **Ag / Au Spot Pill** | — | Open 12m TradingView Chart | — |
-| **Cash Back Pill (`CB`)** | Toggle cashback on/off | Open `1%–5%` cashback selector | — |
-| **Use Spot ±%** | Snap target back to live spot | Open `-10%` to `+20%` offset grid | — |
-| **Shipping Label (`⇄`)** | Toggle Per-Item vs. Combined | — | — |
-| **Catalog Row** | Increment / select quantity | **Auction:** Grade live ask<br>**Stack:** Open PCGS guide | Adjust quantity |
-| **Basket Row (Stack Modal)** | Jump to item in catalog | — | `←` Remove / Duplicate `→` |
-
-*(For a full visual breakdown, see `TroyMelt_Complete_Field_Guide_v73.pdf` in the `/docs` folder.)*
+| **Hallmark Logo (`TROYMELT`)** | Toggle `AUCTION` ↔ `STACK` mode | Reset all fields & defaults | — |
+| **Spot Readout (`Ag` / `Au`)** | Refresh live spot feed | Open 12m TradingView chart | — |
+| **`Use Spot ±%` Pill** | Snap target back to `0%` spot | Open `-10%` to `+20%` offset grid | — |
+| **Cash Back (`1.5% CB`)** | Toggle cashback discount on/off | Select `1%–5%` cashback rate | — |
+| **`Shipping ⇄` Label** | Flip Per-Item ↔ Combined shipping | — | — |
+| **Coin / Bar Row** | Add active quantity to Basket | **Auction:** Grade Ask (`Auction Calc`)<br>**Stacker:** Open PCGS Coin Guide | — |
+| **Left Flag / Globe Rail** | Open Roll / Tube multiplier drawer | — | — |
+| **Basket Bar** | **Stacker:** Open editable Basket modal | Clear basket | — |
 
 ---
 
-## Help & Feedback
+## Where to Get Help
 
-* **Documentation:** Check the visual **Complete Field Guide PDF** included in the repository for annotated screen walkthroughs.
-* **Issues & Suggestions:** Found a bug, spot-feed hiccup, or missing coin weight/purity? Open an issue on the [GitHub Issues](https://github.com/rory2/TroyMelt/issues) page.
+* **Complete Field Guide:** Refer to `TroyMelt_Complete_Field_Guide_v73.pdf` in this repository for visual walkthroughs of every gesture, modal, and variance grading tier.
+* **Bug Reports & Feature Requests:** Open an issue on the [GitHub Issues](https://github.com/rory2/TroyMelt/issues) page with details on your device/browser and the specific coin row or calculation involved.
 
 ---
 
 ## Maintainer & Contributing
 
-Maintained by **[@rory2](https://github.com/rory2)**.
+* **Maintainer:** [@rory2](https://github.com/rory2)
+* **Contributions:** Community bug fixes, coin/bar database additions (`bb-database.js`), and UI refinements for noncommercial use are welcome via Pull Request. Please keep all pull requests dependency-free (vanilla HTML/CSS/JS) to preserve fast offline loading.
 
-Contributions, coin catalog additions (`bb-database.js`), and bug fixes are welcome:
-1. Fork the repository.
-2. Create a feature branch (`git checkout -b feature/add-world-coins`).
-3. Commit your changes and open a Pull Request.
+---
+
+## License
+
+Copyright © 2026 [@rory2](https://github.com/rory2).
+
+This project is licensed under the **[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)**. Personal and noncommercial use, study, and modification are welcome; commercial use, resale, or monetized hosting is prohibited without a separate commercial license from the maintainer.
